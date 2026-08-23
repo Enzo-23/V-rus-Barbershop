@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VÍRUS BARBERSHOP — Agende seu horário</title>
+<meta name="description" content="Marque seu horário na Vírus Barbershop em Portão, Curitiba. Sem fila, sem espera — confirmação na hora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Big+Shoulders+Text:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0d0d0f;
+    --ink-soft:#17171a;
+    --bone:#f0ece3;
+    --bone-dim:#c9c4b8;
+    --crimson:#d31a2b;
+    --crimson-bright:#ef2436;
+    --moss:#6b7a4f;
+    --radius:2px;
+    --display:'Archivo Black', sans-serif;
+    --mono:'Big Shoulders Text', sans-serif;
+    --body:'Inter', sans-serif;
+    --maxw:1160px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--bone);
+    font-family:var(--body);
+    line-height:1.55;
+    overflow-x:hidden;
+    padding-bottom:0;
+  }
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  ul{list-style:none;}
+  button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;}
+  ::selection{background:var(--crimson);color:var(--bone);}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);}
+
+  .eyebrow{
+    font-family:var(--mono);
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-size:13px;
+    font-weight:700;
+    color:var(--crimson);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--crimson);display:inline-block;}
+
+  /* CTA button */
+  .btn{
+    font-family:var(--mono);
+    text-transform:uppercase;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:.06em;
+    padding:17px 30px;
+    border-radius:var(--radius);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    transition:transform .2s, background .2s, box-shadow .2s;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--crimson);
+    color:var(--bone);
+    box-shadow:0 10px 30px -8px rgba(211,26,43,.55);
+  }
+  .btn-primary:hover{background:var(--crimson-bright);transform:translateY(-2px);}
+  .btn-primary:active{transform:translateY(0);}
+  .btn-ghost{border:1.5px solid var(--bone-dim);color:var(--bone);}
+  .btn-ghost:hover{border-color:var(--bone);}
+  .btn-sm{padding:11px 18px;font-size:12px;}
+  .btn-block{width:100%;}
+  .pulse{position:relative;}
+  .pulse::after{
+    content:"";
+    position:absolute;inset:-4px;
+    border:2px solid var(--crimson);
+    border-radius:calc(var(--radius) + 4px);
+    opacity:0;
+    animation:pulse 2.6s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{opacity:.6;transform:scale(1);}
+    100%{opacity:0;transform:scale(1.08);}
+  }
+
+  /* TOP BAR */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:200;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px clamp(20px,5vw,48px);
+    background:rgba(13,13,15,.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .logo{font-family:var(--display);font-size:19px;}
+  .logo span{color:var(--crimson);}
+  .topbar-cta{display:flex;align-items:center;gap:18px;}
+  .topbar-phone{
+    font-family:var(--mono);
+    font-size:14px;font-weight:700;
+    letter-spacing:.04em;
+    display:none;
+  }
+  @media(min-width:640px){.topbar-phone{display:inline;}}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:150px clamp(20px,5vw,48px) 90px;
+    overflow:hidden;
+  }
+  #net{position:absolute;inset:0;width:100%;height:100%;opacity:.35;z-index:0;}
+  .hero-grid{
+    position:relative;z-index:2;
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:56px;
+    align-items:center;
+    max-width:var(--maxw);
+    margin:0 auto;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-size:clamp(38px,5.2vw,64px);
+    line-height:1.02;
+    text-transform:uppercase;
+    letter-spacing:-.01em;
+    margin-top:18px;
+  }
+  .hero h1 em{color:var(--crimson);font-style:normal;}
+  .hero-sub{
+    margin-top:22px;
+    font-size:clamp(16px,1.6vw,19px);
+    color:var(--bone-dim);
+    max-width:480px;
+  }
+  .hero-ctas{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
+  .whats-link{
+    font-family:var(--mono);
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--bone-dim);
+    display:inline-flex;align-items:center;gap:8px;
+    border-bottom:1px solid transparent;
+    transition:color .2s,border-color .2s;
+  }
+  .whats-link:hover{color:var(--bone);border-color:var(--bone-dim);}
+
+  .trust-row{
+    margin-top:34px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:26px;
+    align-items:center;
+    font-size:14px;
+  }
+  .trust-item{display:flex;align-items:center;gap:8px;color:var(--bone-dim);}
+  .trust-item b{color:var(--bone);}
+  .stars{color:var(--crimson);letter-spacing:1px;}
+  .status-dot{width:8px;height:8px;border-radius:50%;background:var(--moss);box-shadow:0 0 0 4px rgba(107,122,79,.25);display:inline-block;}
+
+  .hero-card{
+    position:relative;z-index:2;
+    background:var(--ink-soft);
+    border:1px solid #26262a;
+    border-radius:var(--radius);
+    padding:32px;
+  }
+  .hero-card .tag{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--crimson);text-transform:uppercase;}
+  .hero-card h3{font-family:var(--display);font-size:24px;text-transform:uppercase;margin:14px 0 18px;line-height:1.1;}
+  .hero-steps{display:flex;flex-direction:column;gap:16px;margin-bottom:24px;}
+  .hero-step{display:flex;gap:14px;align-items:flex-start;}
+  .hero-step .n{
+    font-family:var(--display);
+    font-size:14px;
+    background:var(--crimson);
+    color:var(--bone);
+    width:26px;height:26px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .hero-step p{font-size:14px;color:var(--bone-dim);}
+  .hero-step p b{color:var(--bone);}
+
+  /* SOCIAL PROOF STRIP */
+  .proof-strip{
+    border-top:1px solid #262629;
+    border-bottom:1px solid #262629;
+    background:var(--ink-soft);
+  }
+  .proof-inner{
+    max-width:var(--maxw);margin:0 auto;
+    padding:28px clamp(20px,5vw,48px);
+    display:flex;flex-wrap:wrap;
+    gap:32px 48px;
+    justify-content:space-between;
+  }
+  .proof-item{display:flex;flex-direction:column;gap:2px;min-width:140px;}
+  .proof-item b{font-family:var(--display);font-size:26px;color:var(--crimson);}
+  .proof-item span{font-family:var(--mono);text-transform:uppercase;font-size:11px;letter-spacing:.08em;color:var(--bone-dim);}
+
+  section{padding:100px clamp(20px,5vw,48px);}
+  .section-inner{max-width:var(--maxw);margin:0 auto;}
+  .section-head{max-width:600px;margin-bottom:56px;}
+  .section-head h2{
+    font-family:var(--display);
+    font-size:clamp(30px,4.4vw,46px);
+    text-transform:uppercase;
+    margin-top:14px;
+    line-height:1;
+  }
+  .section-head p{color:var(--bone-dim);margin-top:16px;font-size:15px;}
+
+  /* BENEFICIOS */
+  .benef-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:1px;
+    background:#262629;
+    border:1px solid #262629;
+  }
+  .benef{background:var(--ink);padding:34px 28px;}
+  .benef .ic{
+    width:38px;height:38px;
+    border:1.5px solid var(--crimson);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--crimson);
+    font-family:var(--display);
+    font-size:15px;
+    margin-bottom:18px;
+  }
+  .benef h3{font-family:var(--display);font-size:17px;text-transform:uppercase;margin-bottom:10px;line-height:1.15;}
+  .benef p{color:var(--bone-dim);font-size:14px;}
+
+  /* SERVICOS */
+  .servicos-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:1px;
+    background:#262629;
+    border:1px solid #262629;
+  }
+  .servico{background:var(--ink-soft);padding:32px 28px;display:flex;flex-direction:column;}
+  .servico .code{font-family:var(--mono);font-size:12px;color:var(--crimson);letter-spacing:.1em;}
+  .servico h3{font-family:var(--display);font-size:20px;text-transform:uppercase;margin:14px 0 8px;}
+  .servico p{color:var(--bone-dim);font-size:13px;margin-bottom:20px;flex-grow:1;}
+  .servico .price-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #2c2c30;padding-top:16px;}
+  .servico .price-row b{font-family:var(--display);font-size:20px;}
+  .servico .price-row a{
+    font-family:var(--mono);font-size:11px;text-transform:uppercase;
+    letter-spacing:.06em;font-weight:700;
+    background:var(--crimson);color:var(--bone);
+    padding:9px 14px;border-radius:var(--radius);
+    transition:background .2s;
+  }
+  .servico .price-row a:hover{background:var(--crimson-bright);}
+  .servicos-note{margin-top:24px;font-size:13px;color:#6b6b6f;}
+
+  /* DEPOIMENTOS */
+  .avaliacoes{background:var(--ink-soft);}
+  .rating-hero{display:flex;align-items:center;gap:24px;margin-bottom:48px;flex-wrap:wrap;}
+  .rating-hero .big{font-family:var(--display);font-size:80px;line-height:1;color:var(--crimson);}
+  .rating-hero .stars-lg{font-size:22px;letter-spacing:2px;color:var(--crimson);}
+  .rating-hero .count-lg{color:var(--bone-dim);font-size:14px;margin-top:4px;}
+  .depoimentos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+  .depo{background:var(--ink);border:1px solid #2a2a2d;padding:26px;border-radius:var(--radius);}
+  .depo .stars{color:var(--crimson);font-size:13px;margin-bottom:14px;letter-spacing:2px;}
+  .depo p{color:var(--bone-dim);font-size:14px;margin-bottom:18px;}
+  .depo .who{font-family:var(--mono);text-transform:uppercase;font-size:11px;letter-spacing:.08em;font-weight:700;}
+
+  /* FAQ */
+  .faq-list{display:flex;flex-direction:column;border-top:1px solid #262629;}
+  .faq-item{border-bottom:1px solid #262629;}
+  .faq-q{
+    width:100%;
+    display:flex;justify-content:space-between;align-items:center;
+    gap:20px;
+    padding:22px 4px;
+    text-align:left;
+    font-size:16px;
+    font-weight:600;
+  }
+  .faq-q .plus{
+    font-family:var(--display);
+    font-size:18px;color:var(--crimson);
+    flex-shrink:0;
+    transition:transform .25s;
+  }
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0;overflow:hidden;
+    transition:max-height .3s ease, padding .3s ease;
+    color:var(--bone-dim);
+    font-size:14px;
+  }
+  .faq-item.open .faq-a{max-height:200px;padding-bottom:22px;}
+
+  /* CTA FINAL */
+  .cta-final{
+    position:relative;
+    background:linear-gradient(160deg, var(--crimson-bright), var(--crimson-bright) 0%, #7d1119 100%);
+    text-align:center;
+    overflow:hidden;
+  }
+  .cta-final::before{
+    content:"";
+    position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 20%, rgba(255,255,255,.15), transparent 45%);
+  }
+  .cta-final-inner{position:relative;z-index:2;max-width:640px;margin:0 auto;}
+  .cta-final .eyebrow{color:rgba(240,236,227,.85);}
+  .cta-final .eyebrow::before{background:var(--bone);}
+  .cta-final h2{
+    font-family:var(--display);
+    font-size:clamp(32px,5vw,52px);
+    text-transform:uppercase;
+    margin:16px 0 18px;
+    line-height:1.02;
+  }
+  .cta-final p{color:rgba(240,236,227,.9);font-size:16px;margin-bottom:34px;}
+  .cta-final .btn-primary{background:var(--ink);box-shadow:0 10px 30px -8px rgba(0,0,0,.5);}
+  .cta-final .btn-primary:hover{background:var(--ink-soft);}
+  .cta-mini{
+    margin-top:30px;
+    display:flex;justify-content:center;gap:28px;flex-wrap:wrap;
+    font-size:13px;color:rgba(240,236,227,.85);
+  }
+
+  footer{
+    padding:48px clamp(20px,5vw,48px) 100px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;
+    font-size:13px;color:var(--bone-dim);
+    border-top:1px solid #262629;
+  }
+  footer .logo{font-size:18px;margin-bottom:8px;}
+  footer a:hover{color:var(--bone);}
+  .foot-right{display:flex;flex-direction:column;gap:6px;align-items:flex-end;text-align:right;}
+
+  /* STICKY MOBILE CTA */
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:250;
+    display:flex;gap:10px;
+    padding:14px clamp(16px,4vw,24px);
+    background:rgba(13,13,15,.95);
+    backdrop-filter:blur(10px);
+    border-top:1px solid rgba(255,255,255,.08);
+    transform:translateY(120%);
+    transition:transform .35s ease;
+  }
+  .sticky-cta.show{transform:translateY(0);}
+  .sticky-cta a{flex:1;}
+  .sticky-cta .call{
+    flex:0 0 auto;
+    width:52px;
+    display:flex;align-items:center;justify-content:center;
+    border:1.5px solid var(--bone-dim);
+    border-radius:var(--radius);
+  }
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .pulse::after{animation:none;}
+  }
+
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-card{order:-1;}
+  }
+  @media(max-width:640px){
+    body{padding-bottom:78px;}
+    .rating-hero .big{font-size:60px;}
+  }
+
+  a:focus-visible, button:focus-visible{outline:2px solid var(--crimson);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">VÍRUS<span>.</span></div>
+  <div class="topbar-cta">
+    <a class="topbar-phone" href="tel:04133086980">(41) 3308-6980</a>
+    <a class="btn btn-primary btn-sm" href="https://sites.appbarber.com.br/notrato2020-0ik8" target="_blank" rel="noopener">Agendar horário</a>
+  </div>
+</header>
+
+<section class="hero">
+  <svg id="net"></svg>
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Agendamento online · 100% grátis</div>
+      <h1>Sua cadeira<br>reservada na <em>Vírus</em></h1>
+      <p class="hero-sub">Escolha o horário, confirme em segundos e apareça na hora certa. Sem ligar, sem esperar na fila — sua vaga fica garantida antes mesmo de você sair de casa.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary pulse" href="https://sites.appbarber.com.br/notrato2020-0ik8" target="_blank" rel="noopener">Agendar meu horário</a>
+        <a class="whats-link" href="https://wa.me/554133086980" target="_blank" rel="noopener">ou chame no WhatsApp →</a>
+      </div>
+      <div class="trust-row">
+        <div class="trust-item"><span class="stars">★★★★★</span> <b>4,8</b> (350 avaliações)</div>
+        <div class="trust-item"><span class="status-dot"></span> <b>Aberto agora</b> · fecha 18:00</div>
+        <div class="trust-item">📍 Portão, Curitiba</div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="tag">Como funciona</div>
+      <h3>Agende em 3 passos</h3>
+      <div class="hero-steps">
+        <div class="hero-step">
+          <span class="n">1</span>
+          <p><b>Escolha o serviço</b> — corte, barba ou o combo completo.</p>
+        </div>
+        <div class="hero-step">
+          <span class="n">2</span>
+          <p><b>Selecione dia e horário</b> — direto na agenda em tempo real.</p>
+        </div>
+        <div class="hero-step">
+          <span class="n">3</span>
+          <p><b>Pronto</b> — confirmação na hora, sem burocracia.</p>
+        </div>
+      </div>
+      <a class="btn btn-primary btn-block" href="https://sites.appbarber.com.br/notrato2020-0ik8" target="_blank" rel="noopener">Começar agendamento</a>
+    </div>
+  </div>
+</section>
+
+<div class="proof-strip">
+  <div class="proof-inner">
+    <div class="proof-item"><b>4,8 ★</b><span>Nota no Google</span></div>
+    <div class="proof-item"><b>350+</b><span>Avaliações reais</span></div>
+    <div class="proof-item"><b>100%</b><span>Agendamento grátis</span></div>
+    <div class="proof-item"><b>Hoje</b><span>Aberto até 18:00</span></div>
+  </div>
+</div>
+
+<section class="reveal">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">Por que agendar antes</div>
+      <h2>Fim da fila, fim da espera</h2>
+      <p>Chegar sem hora marcada é roleta. Agendando, sua vaga já está garantida — você entra e senta.</p>
+    </div>
+    <div class="benef-grid">
+      <div class="benef">
+        <div class="ic">01</div>
+        <h3>Sem fila</h3>
+        <p>Chegue no horário marcado e vá direto pra cadeira, sem perder tempo esperando.</p>
+      </div>
+      <div class="benef">
+        <div class="ic">02</div>
+        <h3>Você escolhe o horário</h3>
+        <p>Manhã, almoço ou fim do expediente — a agenda se encaixa na sua rotina.</p>
+      </div>
+      <div class="benef">
+        <div class="ic">03</div>
+        <h3>Confirmação na hora</h3>
+        <p>Assim que você agenda, sua vaga já está garantida. Sem ligação, sem esperar retorno.</p>
+      </div>
+      <div class="benef">
+        <div class="ic">04</div>
+        <h3>Remarca fácil</h3>
+        <p>Imprevisto aconteceu? Ajuste o horário direto pelo link, sem burocracia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos" class="reveal">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">Serviços</div>
+      <h2>Escolha e agende</h2>
+      <p>Valores de referência — ajuste conforme sua tabela atual.</p>
+    </div>
+    <div class="servicos-grid">
+      <div class="servico">
+        <div class="code">V-01</div>
+        <h3>Corte clássico</h3>
+        <p>Tesoura e máquina, acabamento na navalha, inclui lavagem.</p>
+        <div class="price-row"><b>R$ 45</b><a href="https://sites.appbarber.com.br/notrato2020-0ik8" target="_blank" rel="noopener">Agendar</a></div>
+      </div>
+      <div class="servico">
+        <div class="code">V-02</div>
+        <h3>Barba completa</h3>
+        <p>Toalha quente, navalha e hidratação para modelar com precisão.</p>
+        <div class="price-row"><b>R$ 35</b><a href="https://sites.appbarber.com.br/notrato2020-0ik8" target="_blank" rel="noopener">Agendar</a></div>
+      </div>
+      <div class="servico">
+        <div class="code">V-03</div>
+        <h3>Combo corte + barba</h3>
+        <p>O pacote completo: cabelo, barba e acabamento perfeito.</p>
+        <div class="price-row"><b>R$ 70</b><a href="https://sites.appbarber.com.br/notrato2020-0ik8" target="_blank" rel="noopener">Agendar</a></div>
+      </div>
+      <div class="servico">
+        <div class="code">V-04</div>
+        <h3>Sobrancelha na navalha</h3>
+        <p>Design rápido e preciso para fechar o visual.</p>
+        <div class="price-row"><b>R$ 15</b><a href="https://sites.appbarber.com.br/notrato2020-0ik8" target="_blank" rel="noopener">Agendar</a></div>
+      </div>
+      <div class="servico">
+        <div class="code">V-05</div>
+        <h3>Pigmentação de barba</h3>
+        <p>Cobertura natural para uniformizar falhas e grisalhos.</p>
+        <div class="price-row"><b>R$ 40</b><a href="https://sites.appbarber.com.br/notrato2020-0ik8" target="_blank" rel="noopener">Agendar</a></div>
+      </div>
+      <div class="servico">
+        <div class="code">V-06</div>
+        <h3>Corte infantil</h3>
+        <p>Atendimento com paciência para os clientes mais jovens.</p>
+        <div class="price-row"><b>R$ 35</b><a href="https://sites.appbarber.com.br/notrato2020-0ik8" target="_blank" rel="noopener">Agendar</a></div>
+      </div>
+    </div>
+    <p class="servicos-note">Pagamento é feito na barbearia — o agendamento online é só pra garantir seu horário.</p>
+  </div>
+</section>
+
+<section class="avaliacoes reveal">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">Google · Avaliações</div>
+      <h2>Quem agenda, volta</h2>
+    </div>
+    <div class="rating-hero">
+      <div class="big">4,8</div>
+      <div>
+        <div class="stars-lg">★★★★★</div>
+        <div class="count-lg">Baseado em 350 avaliações no Google</div>
+      </div>
+    </div>
+    <div class="depoimentos">
+      <div class="depo">
+        <div class="stars">★★★★★</div>
+        <p>"Agendei pelo link e cheguei, já tinha vaga certa. Corte impecável e sem perder tempo."</p>
+        <div class="who">Cliente Google</div>
+      </div>
+      <div class="depo">
+        <div class="stars">★★★★★</div>
+        <p>"Localização super prática, dentro do Muffato. Atendimento rápido e caprichado."</p>
+        <div class="who">Cliente Google</div>
+      </div>
+      <div class="depo">
+        <div class="stars">★★★★★</div>
+        <p>"Melhor barba da região, sem dúvida. Recomendo demais o combo completo."</p>
+        <div class="who">Cliente Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">Dúvidas rápidas</div>
+      <h2>Antes de agendar</h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q"><span>Preciso pagar para agendar?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Não. O agendamento online é gratuito — você paga o serviço direto na barbearia.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Posso remarcar meu horário?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Sim, é só acessar o link de agendamento novamente e ajustar a data e o horário.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Tem estacionamento?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Sim, ficamos dentro do Super Muffato Portão, com estacionamento do próprio mercado.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Preciso chegar com antecedência?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Recomendamos chegar uns 5 minutos antes do horário marcado para não perder a vez.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final reveal">
+  <div class="cta-final-inner">
+    <div class="eyebrow">Última chamada</div>
+    <h2>Sua cadeira está te esperando</h2>
+    <p>Leva menos de 30 segundos para garantir seu horário na Vírus Barbershop.</p>
+    <a class="btn btn-primary pulse" href="https://sites.appbarber.com.br/notrato2020-0ik8" target="_blank" rel="noopener">Agendar meu horário agora</a>
+    <div class="cta-mini">
+      <span>📍 R. Eduardo Carlos Pereira, 3605 — Portão, Curitiba</span>
+      <span>📞 (41) 3308-6980</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="logo">VÍRUS<span>.</span></div>
+    <a href="tel:04133086980">(41) 3308-6980</a>
+  </div>
+  <div class="foot-right">
+    <span>R. Eduardo Carlos Pereira, 3605 — Portão, Curitiba - PR</span>
+    <a href="https://wa.me/554133086980" target="_blank" rel="noopener">WhatsApp</a>
+    <span>© 2026 Vírus Barbershop</span>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <a class="call" href="tel:04133086980" aria-label="Ligar">📞</a>
+  <a class="btn btn-primary btn-block" href="https://sites.appbarber.com.br/notrato2020-0ik8" target="_blank" rel="noopener">Agendar horário</a>
+</div>
+
+<script>
+  // Reveal on scroll
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduceMotion){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Sticky CTA bar: show after hero is scrolled past
+  const heroEl = document.querySelector('.hero');
+  const stickyCta = document.getElementById('stickyCta');
+  const heroObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ stickyCta.classList.remove('show'); }
+      else { stickyCta.classList.add('show'); }
+    });
+  }, {threshold:0});
+  heroObserver.observe(heroEl);
+
+  // Signature background: subtle spreading network in hero (brand motif)
+  (function(){
+    const svg = document.getElementById('net');
+    const ns = 'http://www.w3.org/2000/svg';
+    const w = window.innerWidth, h = document.querySelector('.hero').offsetHeight;
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const count = w < 700 ? 12 : 22;
+    const nodes = Array.from({length:count}, () => ({x:Math.random()*w, y:Math.random()*h, r:Math.random()*2+1.2}));
+    const maxDist = w < 700 ? 140 : 200;
+    const g = document.createElementNS(ns,'g');
+    g.setAttribute('stroke','#d31a2b');
+    g.setAttribute('stroke-opacity','0.14');
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y;
+        if(Math.sqrt(dx*dx+dy*dy) < maxDist){
+          const line = document.createElementNS(ns,'line');
+          line.setAttribute('x1',nodes[i].x); line.setAttribute('y1',nodes[i].y);
+          line.setAttribute('x2',nodes[j].x); line.setAttribute('y2',nodes[j].y);
+          g.appendChild(line);
+        }
+      }
+    }
+    svg.appendChild(g);
+    nodes.forEach((n,idx) => {
+      const c = document.createElementNS(ns,'circle');
+      c.setAttribute('cx',n.x); c.setAttribute('cy',n.y); c.setAttribute('r',n.r);
+      c.setAttribute('fill', idx % 5 === 0 ? '#d31a2b' : '#f0ece3');
+      c.setAttribute('fill-opacity', idx % 5 === 0 ? '0.6' : '0.2');
+      svg.appendChild(c);
+    });
+  })();
+</script>
+
+</body>
+</html>
